@@ -9,6 +9,14 @@ class LoginPage:
 
     USERNAME = (By.NAME, "username")
     PASSWORD = (By.NAME, "password")
+    LOGIN_BUTTON = (
+        By.CSS_SELECTOR,
+        "button[type='submit']"
+    )
+    ERROR_MESSAGE = (
+        By.CSS_SELECTOR,
+        ".oxd-alert-content-text"
+    )
 
     def __init__(self, driver):
         self.driver = driver
@@ -32,3 +40,26 @@ class LoginPage:
             )
         )
         return element.is_displayed()
+
+    def login(self, username, password):
+        self.wait.until(
+            EC.visibility_of_element_located(
+                self.USERNAME
+            )
+        ).send_keys(username)
+
+        self.driver.find_element(
+            *self.PASSWORD
+        ).send_keys(password)
+
+        self.driver.find_element(
+            *self.LOGIN_BUTTON
+        ).click()
+
+    def get_error_message(self):
+        error = self.wait.until(
+            EC.visibility_of_element_located(
+                self.ERROR_MESSAGE
+            )
+        )
+        return error.text
