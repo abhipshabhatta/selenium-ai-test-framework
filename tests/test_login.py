@@ -49,3 +49,18 @@ def test_invalid_password(driver):
 
     assert "Invalid credentials" in error_message
     assert "/dashboard/" not in driver.current_url
+
+
+def test_invalid_username(driver):
+    login_page = LoginPage(driver)
+    login_page.open()
+
+    login_page.login(
+        "incorrect_username_for_testing",
+        "invalid_password_for_testing"
+    )
+
+    error_message = login_page.get_error_message()
+
+    assert "Invalid credentials" in error_message
+    assert "/dashboard/" not in driver.current_url
